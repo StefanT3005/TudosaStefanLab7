@@ -1,19 +1,35 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TudosaStefanLab7.ListPage"
-             Title="ListPage">
-    <StackLayout Margin="20">
+<ContentPage xmlns:local="clr-namespace:TudosaStefanLab7" xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="TudosaStefanLab7.ListPage" Title="ListPage">
+    <StackLayout Margin="20" Spacing="10">
         <Editor Placeholder="Enter the description of the shopping list"
-            Text="{Binding Description}"
-                HeightRequest="100" />
-            <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                <Button Text="Save" Clicked="OnSaveButtonClicked" />
-                <Button Grid.Column="1" Text="Delete" Clicked="OnDeleteButtonClicked"/>
-            </Grid>
+        Text="{Binding Description}"
+        HeightRequest="50"
+        TextColor="Black"
+        PlaceholderColor="#666666"
+        BackgroundColor="White">
+            <Editor.Behaviors>
+                <local:ValidationBehaviour />
+            </Editor.Behaviors>
+        </Editor>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Text="Save" Clicked="OnSaveButtonClicked" />
+            <Button Grid.Column="1" Text="Delete" Clicked="OnDeleteButtonClicked"/>
+        </Grid>
+        <ListView x:Name="listView" Margin="20">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Detail="{Binding Description}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <Button Text="Add/Choose Item to buy" MaximumWidthRequest="300" Clicked="OnChooseButtonClicked"/>
+        <Button Text="Delete Item"
+        MaximumWidthRequest="300"
+        HorizontalOptions="Center"
+        Clicked="OnDeleteItemButtonClicked" />
     </StackLayout>
 </ContentPage>
