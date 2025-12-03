@@ -1,7 +1,8 @@
-﻿using TudosaStefanLab7.Models;
+﻿
 using SQLite;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using TudosaStefanLab7.Models;
 namespace TudosaStefanLab7.Data
 {
     public class ShoppingListDatabase
@@ -13,6 +14,23 @@ namespace TudosaStefanLab7.Data
             _database.CreateTableAsync<ShopList>().Wait();
             _database.CreateTableAsync<Product>().Wait();
             _database.CreateTableAsync<ListProduct>().Wait();
+            _database.CreateTableAsync<Shop>().Wait();
+        }
+
+        public Task<List<Shop>> GetShopsAsync()
+        {
+            return _database.Table<Shop>().ToListAsync();
+        }
+        public Task<int> SaveShopAsync(Shop shop)
+        {
+            if (shop.ID != 0)
+            {
+                return _database.UpdateAsync(shop);
+            }
+            else
+            {
+                return _database.InsertAsync(shop);
+            }
         }
 
         public Task<List<ShopList>> GetShopListsAsync()
@@ -87,6 +105,12 @@ namespace TudosaStefanLab7.Data
                 "DELETE FROM ListProduct WHERE ShopListID = ? AND ProductID = ?",
                 shopListId, productId);
         }
+
+        public Task<int> DeleteShopAsync(Shop shop)
+        {
+            return _database.DeleteAsync(shop);
+        }
+
 
     }
 }

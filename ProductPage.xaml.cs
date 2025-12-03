@@ -9,7 +9,8 @@ public partial class ProductPage : ContentPage
 	{
 		InitializeComponent();
         sl = slist;
-	}
+        BindingContext = new Product();
+    }
     async void OnSaveButtonClicked(object sender, EventArgs e)
     {
         var product = (Product)BindingContext;
